@@ -74,7 +74,7 @@ Both institutions were well-established, popular private coaching centers respec
 | **Print Output** | **05** | [Automated PDF Scoresheet Suite](./05_automated_pdf_scoresheet_reporting/README.md) | 2–3 days manual hardcopy report formatting | ~30-min Sheet-driven TPR/TBR/MSR PDFs to Drive for DTP |
 | **Role BI** | **06** | [Unified EdTech Decision BI](./06_unified_edtech_bi_dashboards/README.md) | ~1-month lag on chapter & faculty insights | 6 role-aware Grafana suites; 95+ KPIs; same-week action |
 | **Families** | **07** | [Student & Parent Analytics Portal](./07_student_parent_analytics_portal/README.md) | BI login friction for parents & students | Mobile/web portal, 500-pt habit meter & 1-click PDFs |
-| **Practice** | **08** | [Centralized Q-Bank & SWOT Paper Generator](./08_centralized_question_bank_and_swot_papers/README.md) | Generic worksheets & manual book hunting | AI book scan + weekly PK Q-bank (`3,000+` growing) for teacher exams & SWOT PDFs |
+| **Practice** | **08** | [Centralized Q-Bank & SWOT Paper Generator](./08_centralized_question_bank_and_swot_papers/README.md) | Generic worksheets & manual book hunting | 3,000+ DTP seed + ~50 Qs/subj/wk mid-week PK sync for exams, HW & SWOT PDFs |
 | **Growth** | **09** | [Marketing & Admissions Funnel BI](./09_marketing_admissions_funnel_analytics/README.md) | Untracked walk-ins, calling & catchment ROI | Dual-approval CRM; 15-school geomap; 9 AM / 2 PM MIS |
 
 ### Active AI R&D Case Studies (`10` – `11`, Future Capabilities)
@@ -158,9 +158,9 @@ Both institutions were well-established, popular private coaching centers respec
 </details>
 
 ### 8. [Centralized Question Bank & SWOT-Based Question Paper Generator](./08_centralized_question_bank_and_swot_papers/README.md)
-* **Problem:** Teachers manually searched board textbooks and famous reference books to build exams and test series, while students practiced from identical generic worksheets regardless of topic strength.
-* **What I Built:** A **weekly-growing Centralized PostgreSQL Question Bank** (`3,000+` foundational questions) fed by AI-assisted book scanning, weekly **Subject Mentor** verification in Google Sheets, and **weekly Airflow incremental Primary-Key syncs**—powering both **Teacher Exam/Test-Series Creation** and an **EOD SWOT PDF generator** with password-protected Drive links.
-* **Outcome:** Streamlined faculty test-series paper creation while automating personalized, difficulty-calibrated practice papers across every exam cycle.
+* **Problem:** Teachers manually searched board textbooks and reference books to build exams, test series, and homework, while students practiced from identical generic worksheets regardless of topic strength.
+* **What I Built:** A **Centralized PostgreSQL Question Bank** seeded via a **1-time DTP + AI board-book scan Excel dump (`3,000+` base questions)** and expanded weekly by **allocated Subject Mentors** researching new patterns on ongoing chapters inside a **pre-validated, HOD-governed Google Sheet** synced **mid-week via Airflow PK upserts (~50 Qs/subject/week)**—powering **Exams, Test Series, Faculty Homework, and EOD SWOT Practice PDFs**.
+* **Outcome:** Streamlined exam, test-series, and homework creation while automating personalized, difficulty-calibrated practice papers across every exam cycle.
 <details><summary>Preview Animated Flow (08)</summary>
 
 ![Centralized Question Bank and SWOT Paper Generator Architecture](./08_centralized_question_bank_and_swot_papers/architecture.gif)
