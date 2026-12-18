@@ -1,54 +1,73 @@
-# EdTech Data Engineering, BI & Automation Portfolio
+# EdTech Automation, Data Analytics & BI Platform
 
-> **End-to-End EdTech Data, Assessment, Reporting & BI Ecosystem** built for K–12 & competitive entrance coaching institutions (**3,000+ students/year**, faculty, academic/DTP teams, parents, and leadership across 2 coaching institutes)—unifying **15 years of historical archives and live operations** into **PostgreSQL**, **Python**, **Apache Airflow**, **Grafana**, and **Apache Superset**.
+> **Unified End-to-End EdTech Data, Assessment, Reporting & BI Ecosystem** serving **3,000+ students/year**, faculty, academic/DTP teams, parents, and leadership across **2 coaching institutions (Grades 8–12)**—transforming 15 years of scattered Excel archives and reactive manual workflows into an automated, standardized platform powered by **Python, SQL, PostgreSQL, Apache Airflow, Grafana, and Apache Superset**.
 
 > **Portfolio Disclaimer:** *This repository is an anonymized architectural and professional domain showcase authored using generalized workflows and synthetic/illustrative outputs. No proprietary employer source code, production SQL queries, client identities, or real student records are included.*
 
 ---
 
-## Executive Summary & Institutional Background
+## 1. Who the Clients Are & Why Automation Was Needed
 
-Both coaching institutions were respected for strong teaching quality and exam execution—yet educators and operations teams spent **30–40 hours/week** manually stitching Excel spreadsheets and coordinating reports instead of focusing on students:
+Both institutions were well-established, popular private coaching centers respected for their **teaching quality and exam handling**. However, across both organizations, skilled faculty and operational teams were spending **30–40 hours/week** on manual spreadsheet stitching, report formatting, and reactive coordination instead of focusing on students and teaching:
 
-- **Grades 8–10 Foundation Center (State Board, CBSE & NCERT):** Focused on handwritten subjective papers with no backend data system—operating reactively through one DTP operator, a printing section, and an academic team.
-- **Grades 11–12 Competitive Entrance Center (IIT-JEE & NEET):** Focused on OMR/MCQ exams (shifting to subjective prep ~3 months before boards) with academic, planning, and DTP teams plus **15 years of historical student data stored in local Excel files**, without automated analytics or dashboards.
+| Institution Profile | Academic Scope & Exam Style | Operational Starting Point (Before Automation) | Core Pain Solved |
+|---|---|---|---|
+| **Institute 1: Foundation Coaching Center**<br>*(Grades 8–10)* | **State Board, CBSE & NCERT** classes and test series.<br>Primarily **handwritten / subjective paper exams**. | **No backend data system.** Purely reactive operations—work started only when a requirement arrived. Handled manually by a printing section, **one DTP operator**, and the academic team. | Replaced ad-hoc scrambles with structured workflows, automated attendance & portal tracking, automated printable PDF packs, and personalized SWOT practice papers. |
+| **Institute 2: Competitive Entrance Center**<br>*(Grades 11–12 · IIT-JEE & NEET)* | Primarily **MCQ / OMR-based objective exams** across all JEE/NEET subjects; shifts to **subjective board-prep exams ~3 months before boards**. | Had dedicated academic, planning, and DTP teams—plus **15 years of historical student data stored in local Excel files**. Leadership *knew analytics mattered*, **but did not know how to connect, automate, or visualize it**. | Migrated 15 years of archives + live OMR/LMS/attendance into one PostgreSQL warehouse, cut OMR scoring from days to **~30 min**, and launched role-based BI dashboards. |
+
+> **The Underlying Integration Challenge:** Student performance, attendance, homework, and admissions lived across disconnected systems with no native integration—web-only institute portals without APIs, online LMS/testing tools, scanned OMR sheets, local Excel archives, and biometric/RFID hardware. Because Excel workflows silently introduced copy-paste and column errors (~80% accuracy), leadership lacked a reliable single view of any student across offline, online, and subjective exams.
+
+---
+
+## 2. What We Built (End-to-End Architecture Flow)
+
+![End-to-End EdTech Automation, Analytics & BI Platform](./assets/architecture.gif)
+
+1. **Institute Sources & 15-Year Archives:** Unifies Grades 8–10 portal marks and subjective test records, Grades 11–12 OMR bubble scans and 15-year historical Excel archives, online LMS quizzes/homework, biometric/RFID gate logs, admissions enquiries, and academic configuration sheets.
+2. **Automation & Scheduling (`Apache Airflow` + `Python`):** Airflow schedules recurring syncs, incremental checks, and quality gates. Python pipelines collect, clean, standardize, score OMR sheets, reconcile 3-source attendance, and generate printable PDFs.
+3. **Central Warehouse (`PostgreSQL` + `SQL`):** Stores unified historical and live student records in one central PostgreSQL database (`70+` tables, `15+` analytical views/MVs). Standardized SQL layers compute ranks, percentiles, difficulty-adjusted cutoffs, chapter priorities, cohort bands, and pre-report validation checks.
+4. **Role-Based BI, PDF Reports & Alerts (`Grafana`, `Apache Superset`, Drive PDFs, `Slack` & `Email`):** Delivers role-scoped dashboards (`95+` KPIs across 6 Grafana views + Superset analytics), print-ready scorecards, personalized SWOT practice papers, 1-hour biometric safety alerts, and 9 AM / 2 PM daily leadership MIS.
+5. **Institute Outcomes:** Students and parents gain clarity in minutes; faculty walk into classes with instant weak-topic insights; leadership tracks live and Year-over-Year (YoY) performance through **automated recurring workflows and standardized reporting**.
+
+---
+
+## 3. Overall Benefits to the Organizations
 
 | Impact Pillar | Before Automation | After Unified Platform |
 |---|---|---|
 | **Scale & History** | 15 years of local Excel files + disconnected live tools | **3,000+ students/year** + **15-yr archive** unified in **PostgreSQL** |
-| **Operations Effort** | **30–40 hrs/week** of manual Excel & MIS compilation | **~85% manual effort reduced** via **automated recurring workflows** |
-| **Result Speed** | **1–2 days** (up to 10+ days full collation) for OMR & print packs | **~30 minutes** post-scan / metadata update to Drive & faculty outputs |
-| **Data Consistency** | **~80% accuracy** from manual copy-paste & column mismatches | **99%+ consistency** enforced by automated pre-report quality gates |
-| **Academic Action** | **~1 month lag** to spot weak chapters or struggling cohorts | **Same-week action** with chapter priorities, SWOT papers & PTM BI |
+| **Manual Effort Saved** | **30–40 hrs/week** spent manually stitching Excel & MIS | **~85% manual effort reduced** via **automated recurring workflows** |
+| **Exam & Print Speed** | **1–2 days** (up to 10+ days full collation) for OMR & PDFs | **~30 minutes** post-scan / metadata update to Drive & faculty outputs |
+| **Accuracy & Trust** | **~80% accuracy** from manual copy-paste & column mismatches | **99%+ consistency** enforced by automated pre-report quality gates |
+| **Teaching & Academic Focus** | **~1 month lag** to spot weak chapters or struggling cohorts | **Same-week intervention** with chapter priorities, SWOT papers & PTM BI |
+| **Staff & Parent Adoption** | Ad-hoc DTP scrambles & complex BI logins for families | Familiar Sheet/Drive controls for DTP; **5-min weekly portal** & **1-hr safety alerts** |
 
 ---
 
-## End-to-End Architecture Flow
+## 4. My Role, Technical Stack & Delivery Leadership
 
-![End-to-End EdTech Automation, Analytics & BI Platform](./00_edtech_analytics_platform_overview/architecture.gif)
+- **Data Engineering & Orchestration:** Built automated **Python + Apache Airflow** pipelines unifying 7 disconnected sources and 15 years of archives into **PostgreSQL** with incremental upserts, lag monitoring, and pre-report schema/data QA gates.
+- **Assessment, Attendance & Reporting Automation:** Built same-day OMR scoring (`~30 min`), 3-source attendance reconciliation (`15-min` cadence + `1-hr` alerts), automated printable PDF scorecards, and SWOT personalized practice-paper generation.
+- **Analytics Engineering & Role-Based BI:** Translated stakeholder discovery into **95+ standardized KPIs** across **6 role-aware Grafana dashboards**, **Apache Superset** views, a mobile-ready **Student & Parent Portal**, and **9 AM / 2 PM admissions MIS**.
+- **Non-Tech Enablement & AI R&D:** Trained DTP operators and academic coordinators on simple Sheet/Drive triggers, and led pre-investment R&D evaluations for **Edge Vision-AI** and **AI-OCR** subjective grading.
 
-- **Full Ecosystem Deep-Dive:** [00 · EdTech Platform Overview (Background, Problem Matrix & Unified Benefits)](./00_edtech_analytics_platform_overview/README.md)
+| Layer | Standard Technologies Used | Role in Ecosystem |
+|---|---|---|
+| **Data Processing & Automation** | **Python**, **SQL** | Multi-source ingestion, cleaning, OMR scoring, attendance reconciliation, SWOT paper generation & PDF rendering |
+| **Orchestration & Scheduling** | **Apache Airflow** | Scheduled DAG execution, incremental sync triggers, failure alerts & pre-report quality gating |
+| **Central Data Warehouse** | **PostgreSQL** | Unified 15-year historical + live student warehouse, analytical SQL views & validation checkpoints |
+| **BI & Visual Analytics** | **Grafana**, **Apache Superset** | Role-scoped live dashboards for Students/Parents, Faculty, HODs, Admissions & Executive Leadership |
+| **Collaboration & Delivery** | **Google Drive & Sheets**, **Slack & Email** | Metadata/print control sheets, organized PDF delivery folders, daily MIS digests & internal QA alerts |
+| **Active AI R&D Stack** | **Edge Vision-AI**, **AI-OCR / Vision-LLM** | Feasibility studies for anonymized classroom engagement signals and handwritten theory-paper grading |
 
 ---
 
-## My Role & Individual Technical Contributions
-
-Owned the end-to-end data engineering, analytics modeling, automation, and BI rollout across both coaching institutions:
-
-- **Data Engineering & Orchestration:** Designed automated **Python + Apache Airflow** ingestion across disconnected web portals, REST APIs, Google Drive/Sheets, and biometric/RFID logs into a unified **PostgreSQL** warehouse (`70+` tables, `15+` analytical views/MVs).
-- **Assessment, Attendance & Reporting Automation:** Built same-day OMR evaluation pipelines (`~30 min`), 3-source attendance reconciliation (`15-min` cadence + `1-hr` alerts), pre-report **PostgreSQL data-quality gates**, and automated printable PDF & SWOT practice-paper generation.
-- **Analytics Engineering & Role-Based BI:** Translated stakeholder discovery into **95+ standardized KPIs** across **6 role-aware Grafana dashboards**, **Apache Superset** analytics, a mobile-ready **Student & Parent Portal**, and **9 AM / 2 PM admissions MIS**.
-- **Process Enablement & AI R&D:** Trained non-technical DTP and academic teams on simple Sheet/Drive controls, and led pre-investment feasibility studies for **Edge Vision-AI** and **AI-OCR** subjective grading.
-
----
-
-## Quick Navigation (Problems Solved → Modules in Flow Order)
+## 5. Quick Navigation (Problems Solved → Modules in Flow Order)
 
 ### Delivered Production Systems (`01` – `09`)
 | Flow | # | Module | Problem Solved | Key Outcome |
 |---|---|---|---|---|
-| **Overview** | **00** | [Platform Overview](./00_edtech_analytics_platform_overview/README.md) | 15-yr Excel silos & reactive manual ops | 3,000+ students/yr unified in PostgreSQL; 30–40 hrs/wk saved |
-| **Ingestion** | **01** | [Multi-Source Student Data ETL](./01_multi_source_student_etl_platform/README.md) | 7 disconnected sources at ~80% accuracy | Automated Python/Airflow sync; 70+ tables; lag & Slack DQ |
+| **Ingestion** | **01** | [Multi-Source Student Data ETL](./01_multi_source_student_etl_platform/README.md) | 7 disconnected sources & 15-yr Excel silos (~80% accuracy) | Automated Python/Airflow sync; 70+ PostgreSQL tables; lag & Slack DQ |
 | **Scoring** | **02** | [Automated OMR Evaluation Engine](./02_automated_omr_evaluation_engine/README.md) | Multi-day OMR checking & ranking delays | ~30-min Drive scoring; standardized BONUS/CANCELLED/BLANK |
 | **Operations** | **03** | [3-Source Attendance Reconciliation](./03_iot_rfid_attendance_reconciliation/README.md) | Gate/class mismatches & proxy blind spots | 15-min sync; 1-hr safety alerts; verified absentee call lists |
 | **Quality Gate** | **04** | [Pre-Report DQ Checkpoints & Gate](./04_automated_dq_checkpoints_and_alerts/README.md) | Silent schema/data drift before reports | 15-min PostgreSQL checks; Slack QA; Green Signal gate |
@@ -66,53 +85,53 @@ Owned the end-to-end data engineering, analytics modeling, automation, and BI ro
 
 ---
 
-## On-Page Project Highlights (Quick Visual & Impact Tour)
+## 6. On-Page Project Highlights (Quick Visual & Impact Tour)
 
-> **Busy reviewer?** Every project below summarizes **Problem → Solution → Outcome** right on this page, with expandable architecture diagrams and anonymized UI/report previews—click any module title for its full technical README.
+> **Busy reviewer?** Each section below summarizes **Problem → Solution → Outcome** right on this page, with expandable flow GIFs and anonymized previews—click any module title for its full technical README.
 
 ### 1. [Multi-Source Student Data ETL & Monitoring](./01_multi_source_student_etl_platform/README.md)
 * **Problem:** 7 disconnected academic sources (ERP/CRM portal, Drive OMR dumps, Sheets configs, LMS API, RFID/IoT) required 30–40 hrs/week of manual Excel stitching at ~80% accuracy.
 * **What I Built:** Modular Python connectors orchestrated by Apache Airflow into **70+ PostgreSQL tables** and **15+ Views/MVs**, guarded by Grafana lag monitoring and Slack/email DQ validation.
-* **Outcome:** Reduced manual source dependency, raised data consistency to **99%+**, and created one historical + live PostgreSQL source of truth.
-<details><summary>Preview Architecture Diagram (01)</summary>
+* **Outcome:** Reduced manual source dependency, raised data consistency to **99%+**, and unified 15-year historical + live records in PostgreSQL.
+<details><summary>Preview Animated Flow (01)</summary>
 
-![Multi-Source ETL Architecture](./01_multi_source_student_etl_platform/architecture.png)
+![Multi-Source ETL Architecture](./01_multi_source_student_etl_platform/architecture.gif)
 </details>
 
 ### 2. [Automated OMR Evaluation Engine](./02_automated_omr_evaluation_engine/README.md)
 * **Problem:** Grades 11–12 OMR bubble-sheet scoring, negative marking, `BONUS`/`CANCELLED` adjustments, and ranking delayed result sharing by 1–2 days (and up to 10+ days for full ranked collation).
 * **What I Built:** 15-minute Airflow Drive metadata sync + Python OMR scoring engine pushing evaluated rows to PostgreSQL while exporting formatted result sheets to Google Drive and alerting DTP.
 * **Outcome:** Cut post-scan result delivery to **~30 minutes** so faculty walk into paper-solving classes with immediate weak-question metrics.
-<details><summary>Preview Architecture Diagram (02)</summary>
+<details><summary>Preview Animated Flow (02)</summary>
 
-![Automated OMR Evaluation Architecture](./02_automated_omr_evaluation_engine/architecture.png)
+![Automated OMR Evaluation Architecture](./02_automated_omr_evaluation_engine/architecture.gif)
 </details>
 
 ### 3. [3-Source Attendance Reconciliation & Alerting](./03_iot_rfid_attendance_reconciliation/README.md)
 * **Problem:** Biometric/RFID gate swipes, faculty lecture sheets, and mentor leave registers lived separately—hiding bunking, proxy attendance, and uninformed absences.
 * **What I Built:** 15-minute Python + PostgreSQL reconciliation engine cross-validating all 3 sources and driving automated 1-hour biometric alerts, 2× daily mentor validation, and EOD parent digests.
 * **Outcome:** Automated parent safety notifications and gave the calling team a clean, verified absentee-only list.
-<details><summary>Preview Architecture Diagram (03)</summary>
+<details><summary>Preview Animated Flow (03)</summary>
 
-![Attendance Reconciliation Architecture](./03_iot_rfid_attendance_reconciliation/architecture.png)
+![Attendance Reconciliation Architecture](./03_iot_rfid_attendance_reconciliation/architecture.gif)
 </details>
 
 ### 4. [Pre-Report PostgreSQL Checkpoints & Green Signal Gate](./04_automated_dq_checkpoints_and_alerts/README.md)
 * **Problem:** Without automated pre-report checks, duplicate keys, sync lag, or mismatched view counts could silently propagate into executive MIS and parent scorecards.
 * **What I Built:** 15-minute Python schema, freshness, and cross-layer reconciliation checkpoints posting Slack QA alerts (`#pipeline-qa-alerts`) on failure and emitting a DAG **GREEN Signal** on pass.
 * **Outcome:** Prevented unvalidated numbers from reaching downstream reports and accelerated Data Team RCA.
-<details><summary>Preview Architecture Diagram (04)</summary>
+<details><summary>Preview Animated Flow (04)</summary>
 
-![Data Quality Gate Architecture](./04_automated_dq_checkpoints_and_alerts/architecture.png)
+![Data Quality Gate Architecture](./04_automated_dq_checkpoints_and_alerts/architecture.gif)
 </details>
 
 ### 5. [Automated PDF Scoresheet, TBR, TPR & MSR Suite](./05_automated_pdf_scoresheet_reporting/README.md)
 * **Problem:** Formatting physical hardcopy reports (TPR up to 8 tests, TBR, MSR) for weekly and 15-day parent/student review sessions took 2 staff members 2–3 days.
 * **What I Built:** Google-Sheet-controlled Airflow + Python PDF pipeline reading directly from the unified PostgreSQL performance mart, saving print-ready PDFs to Drive and emailing DTP.
 * **Outcome:** Cut turnaround from **2–3 days to ~30 minutes** while keeping printed handouts consistent with live BI dashboards.
-<details><summary>Preview Architecture & Sample TBR Report (05)</summary>
+<details><summary>Preview Animated Flow & Sample TBR Report (05)</summary>
 
-![Automated PDF Suite Architecture](./05_automated_pdf_scoresheet_reporting/architecture.png)
+![Automated PDF Suite Architecture](./05_automated_pdf_scoresheet_reporting/architecture.gif)
 ![Sample TBR Report](./05_automated_pdf_scoresheet_reporting/sample_tbr.png)
 </details>
 
@@ -120,9 +139,9 @@ Owned the end-to-end data engineering, analytics modeling, automation, and BI ro
 * **Problem:** Stakeholders lacked role-specific insights—causing ~1-month lag to spot weak chapters, unstructured PTM meetings, and subjective faculty evaluations.
 * **What I Built:** **6 role-aware Grafana dashboards** on PostgreSQL (**95+ KPIs**): Student/PTM 360°, Faculty Test Tracker, Subject/Chapter Priority, Student Segmentation & Cohorts, 8-Dim Faculty Feedback & Workload, and Executive Catchment Geo-BI.
 * **Outcome:** Cut chapter remediation lag from **~1 month to the same week** with embedded action playbooks and role-scoped privacy.
-<details><summary>Preview Architecture & Anonymized BI Dashboards (06)</summary>
+<details><summary>Preview Animated Flow & Anonymized BI Dashboards (06)</summary>
 
-![Unified BI Architecture](./06_unified_edtech_bi_dashboards/architecture.png)
+![Unified BI Architecture](./06_unified_edtech_bi_dashboards/architecture.gif)
 ![Faculty Test Performance Dashboard](./06_unified_edtech_bi_dashboards/dashboard_02_faculty_test_performance.png)
 ![Subject & Chapter Priority Dashboard](./06_unified_edtech_bi_dashboards/dashboard_03_academic_subject_chapter_bands.png)
 </details>
@@ -131,9 +150,9 @@ Owned the end-to-end data engineering, analytics modeling, automation, and BI ro
 * **Problem:** Raw BI logins and multi-filter charts overwhelmed students and parents, delaying weekly academic follow-up at home.
 * **What I Built:** Branded Android/iOS web portal with per-student login, 500-point habit gamification, dual-ring attendance, homework deadline popups, subject SWOT, and 1-click downloadable 7-KPI & 9-chapter diagnostic PDFs.
 * **Outcome:** Enabled **5-minute weekly parent check-ins** and clear subtopic study roadmaps.
-<details><summary>Preview Architecture, Portal UI & Diagnostic PDF (07)</summary>
+<details><summary>Preview Animated Flow, Portal UI & Diagnostic PDF (07)</summary>
 
-![Student Portal Architecture](./07_student_parent_analytics_portal/architecture.png)
+![Student Portal Architecture](./07_student_parent_analytics_portal/architecture.gif)
 ![Student Portal Login and Dashboard](./07_student_parent_analytics_portal/portal_login_and_dashboard.png)
 ![7-KPI Diagnostic Assessment Report](./07_student_parent_analytics_portal/sample_assessment_report.png)
 </details>
@@ -142,18 +161,18 @@ Owned the end-to-end data engineering, analytics modeling, automation, and BI ro
 * **Problem:** All students practiced from identical worksheets regardless of whether a chapter was a Strength or Threat.
 * **What I Built:** EOD Airflow DAG checking fresh test marks, running per-topic SWOT classification + fuzzy chapter matching against a **~3,000 State/NCERT PostgreSQL question bank**, and generating password-protected Drive PDFs for mentor review.
 * **Outcome:** Automated personalized difficulty-calibrated practice papers across every test cycle.
-<details><summary>Preview Architecture Diagram (08)</summary>
+<details><summary>Preview Animated Flow (08)</summary>
 
-![SWOT Question Paper Generator Architecture](./08_swot_personalized_question_papers/architecture.png)
+![SWOT Question Paper Generator Architecture](./08_swot_personalized_question_papers/architecture.gif)
 </details>
 
 ### 9. [Marketing & Admissions Funnel Analytics](./09_marketing_admissions_funnel_analytics/README.md)
 * **Problem:** Walk-ins, school outcalling, and fee balances lived in spreadsheets/WhatsApp with no Year-over-Year pacing or feeder-school ROI visibility.
 * **What I Built:** Dual-approval CRM funnel, GCP geocoding across ~15 feeder schools, a 2-page live Grafana suite (`Last 1 Hr`), and automated **9:00 AM / 2:00 PM daily executive MIS**.
 * **Outcome:** Honest 1-count admission tracking, proactive seat/fee visibility, and geo-targeted outreach.
-<details><summary>Preview Architecture, Funnel Dashboard & Daily MIS (09)</summary>
+<details><summary>Preview Animated Flow, Funnel Dashboard & Daily MIS (09)</summary>
 
-![Admissions Funnel Architecture](./09_marketing_admissions_funnel_analytics/architecture.png)
+![Admissions Funnel Architecture](./09_marketing_admissions_funnel_analytics/architecture.gif)
 ![Admissions Overview Dashboard](./09_marketing_admissions_funnel_analytics/dashboard_overview.png)
 ![Daily 1-Page Executive MIS](./09_marketing_admissions_funnel_analytics/mis_report_sample.png)
 </details>
@@ -161,33 +180,40 @@ Owned the end-to-end data engineering, analytics modeling, automation, and BI ro
 ### 10. [R&D: Classroom AI Camera Behavior & Engagement](./10_rd_classroom_ai_behavior_monitoring/README.md)
 * **Problem:** Exam scores lag behind classroom confusion, and shy students rarely raise their hands in 40–60 student batches.
 * **R&D Scope:** Privacy-first Edge Vision-AI architecture computing 15-minute batch comprehension cues and wearable faculty haptic prompts with no raw video saved.
-<details><summary>Preview R&D Architecture Diagram (10)</summary>
+<details><summary>Preview R&D Animated Flow (10)</summary>
 
-![Classroom AI R&D Architecture](./10_rd_classroom_ai_behavior_monitoring/architecture.png)
+![Classroom AI R&D Architecture](./10_rd_classroom_ai_behavior_monitoring/architecture.gif)
 </details>
 
 ### 11. [R&D: AI-OCR Subjective Paper Checking & Grading](./11_rd_ai_ocr_subjective_paper_grading/README.md)
 * **Problem:** Grades 8–10 handwritten theory papers take 4+ days to evaluate and compile.
 * **R&D Scope:** Working Mistral OCR + Pixtral POC, diagram extraction, point-wise rubric JSON schemas, 6 documented production blockers, and a `<0.85` confidence teacher review gate targeting `<12 hrs`.
-<details><summary>Preview R&D Architecture Diagram (11)</summary>
+<details><summary>Preview R&D Animated Flow (11)</summary>
 
-![AI-OCR Grading R&D Architecture](./11_rd_ai_ocr_subjective_paper_grading/architecture.png)
+![AI-OCR Grading R&D Architecture](./11_rd_ai_ocr_subjective_paper_grading/architecture.gif)
 </details>
 
 ---
 
-## Repository Schema (`00` – `11` Standard)
-
-Each numbered folder follows one repeatable structure so future modules stay consistent:
+## 7. Repository Schema
 
 ```text
-├── README.md            # Technical & business overview (anonymized)
-├── architecture.png     # High-resolution static architecture diagram
-├── architecture.gif     # Animated end-to-end flow diagram
-└── [sample_*.png]       # Anonymized dashboard / report mockups (synthetic data)
+EdTech/
+├── README.md                          # Unified EdTech Ecosystem Home Page
+├── assets/architecture.gif            # End-to-End Platform Architecture GIF
+├── EDTECH_PROBLEM_STATEMENTS_AND_RD.md
+├── 01_multi_source_student_etl_platform/       # README.md + architecture.gif
+├── 02_automated_omr_evaluation_engine/         # README.md + architecture.gif
+├── 03_iot_rfid_attendance_reconciliation/      # README.md + architecture.gif
+├── 04_automated_dq_checkpoints_and_alerts/     # README.md + architecture.gif
+├── 05_automated_pdf_scoresheet_reporting/      # README.md + architecture.gif + sample_*.png
+├── 06_unified_edtech_bi_dashboards/            # README.md + architecture.gif + dashboard_01..06.png
+├── 07_student_parent_analytics_portal/         # README.md + architecture.gif + portal/report PNGs
+├── 08_swot_personalized_question_papers/       # README.md + architecture.gif
+├── 09_marketing_admissions_funnel_analytics/   # README.md + architecture.gif + dashboard/MIS PNGs
+├── 10_rd_classroom_ai_behavior_monitoring/     # README.md + architecture.gif  [R&D]
+└── 11_rd_ai_ocr_subjective_paper_grading/      # README.md + architecture.gif  [R&D]
 ```
-
-*(See [EDTECH_PROBLEM_STATEMENTS_AND_RD.md](./EDTECH_PROBLEM_STATEMENTS_AND_RD.md) for the consolidated 9-problem & R&D mapping.)*
 
 ---
 *Documentation & Architecture Diagrams © 2026 Shashank Surwase. Shared for portfolio review only.*
