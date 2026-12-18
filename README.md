@@ -74,7 +74,7 @@ Both institutions were well-established, popular private coaching centers respec
 | **Print Output** | **05** | [Automated PDF Scoresheet Suite](./05_automated_pdf_scoresheet_reporting/README.md) | 2–3 days manual hardcopy report formatting | ~30-min Sheet-driven TPR/TBR/MSR PDFs to Drive for DTP |
 | **Role BI** | **06** | [Unified EdTech Decision BI](./06_unified_edtech_bi_dashboards/README.md) | ~1-month lag on chapter & faculty insights | 6 role-aware Grafana suites; 95+ KPIs; same-week action |
 | **Families** | **07** | [Student & Parent Analytics Portal](./07_student_parent_analytics_portal/README.md) | BI login friction for parents & students | Mobile/web portal, 500-pt habit meter & 1-click PDFs |
-| **Practice** | **08** | [SWOT Question Paper Generator](./08_swot_personalized_question_papers/README.md) | Generic one-size-fits-all worksheets | ~3K Q-Bank; EOD Airflow gate; protected Drive practice PDFs |
+| **Practice** | **08** | [Centralized Q-Bank & SWOT Paper Generator](./08_centralized_question_bank_and_swot_papers/README.md) | Generic worksheets & manual book hunting | AI book scan + weekly PK Q-bank (`3,000+` growing) for teacher exams & SWOT PDFs |
 | **Growth** | **09** | [Marketing & Admissions Funnel BI](./09_marketing_admissions_funnel_analytics/README.md) | Untracked walk-ins, calling & catchment ROI | Dual-approval CRM; 15-school geomap; 9 AM / 2 PM MIS |
 
 ### Active AI R&D Case Studies (`10` – `11`, Future Capabilities)
@@ -157,13 +157,13 @@ Both institutions were well-established, popular private coaching centers respec
 ![7-KPI Diagnostic Assessment Report](./07_student_parent_analytics_portal/sample_assessment_report.png)
 </details>
 
-### 8. [SWOT-Based Personalized Question Paper Generator](./08_swot_personalized_question_papers/README.md)
-* **Problem:** All students practiced from identical worksheets regardless of whether a chapter was a Strength or Threat.
-* **What I Built:** EOD Airflow DAG checking fresh test marks, running per-topic SWOT classification + fuzzy chapter matching against a **~3,000 State/NCERT PostgreSQL question bank**, and generating password-protected Drive PDFs for mentor review.
-* **Outcome:** Automated personalized difficulty-calibrated practice papers across every test cycle.
+### 8. [Centralized Question Bank & SWOT-Based Question Paper Generator](./08_centralized_question_bank_and_swot_papers/README.md)
+* **Problem:** Teachers manually searched board textbooks and famous reference books to build exams and test series, while students practiced from identical generic worksheets regardless of topic strength.
+* **What I Built:** A **weekly-growing Centralized PostgreSQL Question Bank** (`3,000+` foundational questions) fed by AI-assisted book scanning, weekly **Subject Mentor** verification in Google Sheets, and **weekly Airflow incremental Primary-Key syncs**—powering both **Teacher Exam/Test-Series Creation** and an **EOD SWOT PDF generator** with password-protected Drive links.
+* **Outcome:** Streamlined faculty test-series paper creation while automating personalized, difficulty-calibrated practice papers across every exam cycle.
 <details><summary>Preview Animated Flow (08)</summary>
 
-![SWOT Question Paper Generator Architecture](./08_swot_personalized_question_papers/architecture.gif)
+![Centralized Question Bank and SWOT Paper Generator Architecture](./08_centralized_question_bank_and_swot_papers/architecture.gif)
 </details>
 
 ### 9. [Marketing & Admissions Funnel Analytics](./09_marketing_admissions_funnel_analytics/README.md)
@@ -209,7 +209,7 @@ EdTech/
 ├── 05_automated_pdf_scoresheet_reporting/      # README.md + architecture.gif + sample_*.png
 ├── 06_unified_edtech_bi_dashboards/            # README.md + architecture.gif + dashboard_01..06.png
 ├── 07_student_parent_analytics_portal/         # README.md + architecture.gif + portal/report PNGs
-├── 08_swot_personalized_question_papers/       # README.md + architecture.gif
+├── 08_centralized_question_bank_and_swot_papers/   # README.md + architecture.gif
 ├── 09_marketing_admissions_funnel_analytics/   # README.md + architecture.gif + dashboard/MIS PNGs
 ├── 10_rd_classroom_ai_behavior_monitoring/     # README.md + architecture.gif  [R&D]
 └── 11_rd_ai_ocr_subjective_paper_grading/      # README.md + architecture.gif  [R&D]
