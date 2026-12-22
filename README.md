@@ -142,12 +142,12 @@ Both institutions were well-established, popular private coaching centers respec
 <details><summary>Preview Animated Flow & All 6 Anonymized BI Dashboards (06)</summary>
 
 ![Unified BI Architecture](./06_unified_edtech_bi_dashboards/architecture.gif)
-![01 Student & Parent PTM 360 Report Card](./06_unified_edtech_bi_dashboards/dashboard_01_student_parent_ptm.png)
-![02 Faculty Test Performance & Question Analytics](./06_unified_edtech_bi_dashboards/dashboard_02_faculty_test_performance.png)
-![03 Subject & Chapter Priority Dashboard](./06_unified_edtech_bi_dashboards/dashboard_03_academic_subject_chapter_bands.png)
-![04 Student Segmentation, Prediction & Retention](./06_unified_edtech_bi_dashboards/dashboard_04_student_segmentation_cohorts.png)
-![05 Faculty Feedback, Batch Uplift & Appraisal](./06_unified_edtech_bi_dashboards/dashboard_05_faculty_feedback_workload.png)
-![06 Executive Growth, Catchment & Planning](./06_unified_edtech_bi_dashboards/dashboard_06_executive_catchment_overview.png)
+![01 Student & Parent PTM 360 Report Card](./06_unified_edtech_bi_dashboards/assets/dashboard_01_student_parent_ptm.png)
+![02 Faculty Test Performance & Question Analytics](./06_unified_edtech_bi_dashboards/assets/dashboard_02_faculty_test_performance.png)
+![03 Subject & Chapter Priority Dashboard](./06_unified_edtech_bi_dashboards/assets/dashboard_03_academic_subject_chapter_bands.png)
+![04 Student Segmentation, Prediction & Retention](./06_unified_edtech_bi_dashboards/assets/dashboard_04_student_segmentation_cohorts.png)
+![05 Faculty Feedback, Batch Uplift & Appraisal](./06_unified_edtech_bi_dashboards/assets/dashboard_05_faculty_feedback_workload.png)
+![06 Executive Growth, Catchment & Planning](./06_unified_edtech_bi_dashboards/assets/dashboard_06_executive_catchment_overview.png)
 </details>
 
 ### 7. [Student & Parent Analytics Portal + Diagnostic PDFs](./07_student_parent_analytics_portal/README.md)
@@ -211,7 +211,7 @@ EdTech/
 ├── 03_iot_rfid_attendance_reconciliation/      # README.md + architecture.gif
 ├── 04_automated_dq_checkpoints_and_alerts/     # README.md + architecture.gif
 ├── 05_automated_pdf_scoresheet_reporting/      # README.md + architecture.gif + sample_*.png
-├── 06_unified_edtech_bi_dashboards/            # README.md + architecture.gif + dashboard_01..06.png
+├── 06_unified_edtech_bi_dashboards/            # README.md + architecture.gif + assets/dashboard_01..06.png
 ├── 07_student_parent_analytics_portal/         # README.md + architecture.gif + portal/report PNGs
 ├── 08_centralized_question_bank_and_swot_papers/   # README.md + architecture.gif
 ├── 09_marketing_admissions_funnel_analytics/   # README.md + architecture.gif + dashboard/MIS PNGs
