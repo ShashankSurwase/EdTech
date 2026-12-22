@@ -26,14 +26,14 @@
 
 ### 4-Stage End-to-End Flow
 
-1. **Multi-Source Warehouse (`OMR + Online + LMS + Attendance + Schedule + Feedback`):**
-   * Unifies paper OMR bubble scores, online test portal dumps, LMS assignments/quizzes (`Hare vs. Tortoise` deadlines), multi-source attendance (`Biometric/RFID + Class + Test + Punctuality`), **Faculty Schedule Mart**, Google Forms 8-question feedback, and geocoded student/school coordinates.
-2. **Unified PostgreSQL Scoring, Persona & Banding Engine:**
-   * Computes `dense_rank()` across Test, Batch, School & Institute (excluding `Absent` rows), **Top-25% Capable Rank**, `LAG()` deltas, **6-persona SQL `CASE` classification**, **7-tier exam difficulty cutoffs (`ECO/CCO/WCO/ZCO`)**, **`(70 - Median%) × Students` chapter priority**, **4-band student segmentation**, **batch shuffling flows**, and **representativeness-weighted feedback (`score + n + response % + 1★–5★ ratios`)**.
-3. **6 Role-Aware Grafana Decision Dashboards:**
-   * Serves one dedicated Grafana view per stakeholder team—embedding hard thresholds (`<4.0`, `<50%`, `>85%`) and plain-English **Decision Playbooks** right next to the data.
-4. **Same-Week Academic Action, Objective PTMs & Strategic Retention:**
-   * Empowers faculty to re-teach high-weightage weak chapters the same week, counselors to lock high-potential cohorts early, and leadership to manage teaching quality, timetable pacing, and branch catchment growth.
+1. **Multi-Source Warehouse (`OMR + Online + LMS + Attendance + Schedule + Feedback + CRM`):**
+   * Unifies paper OMR bubble scores, online test portal dumps, LMS assignments/quizzes (`Hare vs. Tortoise` deadlines), 4-source attendance (`Biometric/RFID + Class + Doubt Session + Test + Punctuality`), **Timetable & Schedule Mart**, Google Forms 8-question feedback, PTM meeting logs, CRM enquiry funnels, and geocoded student/school coordinates.
+2. **Unified PostgreSQL Scoring, Prediction & Banding Engine:**
+   * Computes `dense_rank()` across Test, Batch, School & Institute (excluding `Absent` rows), **Top-25% Capable Rank**, YoY trajectory, **6-persona classification**, **7-tier exam difficulty ruler (`Min → ZCO → WCO → Avg → CCO → ECO → Max`)**, **Q01–Q30 EMD error/skip diagnostics**, **`(70 - Median%) × Students` chapter priority**, **4-band topic shortlists**, **Board/IIT selection prediction & external Test-Series conversion**, **batch shuffling flows**, **Start-vs-Current faculty batch uplift**, and **representativeness-weighted feedback (`score + n + response % + MoM Δ + 1★–5★ ratios`)**.
+3. **6 Role-Aware Grafana Decision Dashboards (with Embedded "How to Read & Decide" Guides):**
+   * Serves one dedicated Grafana view per stakeholder team—embedding hard thresholds (`<4.0`, `<50%`, `>85%`) and plain-English **How to Read & Decide** guides directly inside every visual so teams act immediately without BI training.
+4. **Same-Day Teaching, Objective PTMs, Fair Appraisals & Expansion Planning:**
+   * Equips faculty for post-exam paper-solving classes, mentors for DESC-logged PTMs, HODs for targeted extra lectures, counselors for post-Diwali retention & external TS conversion, owners for evidence-backed faculty promotions, and founders/marketing/planning heads for school outreach and centre capacity balancing.
 
 ---
 
@@ -41,40 +41,44 @@
 
 | # | Dashboard | Target Audience | Core Purpose | Key KPIs & Signals | Business Value |
 |---|---|---|---|---|---|
-| **1** | **Student & Parent PTM 360°** | Students, Parents, Mentors | Explain *why* a student scored as they did for daily study & PTMs | 6 Behavioral Personas, Top-25% Capable Rank, EMD Accuracy, Quiz Pace, 13 PTM KPIs, Subject SWOT | Turns PTMs into evidence-based reviews and flags disengagement weeks early |
-| **2** | **Faculty Test Performance** | Faculty & Batch Mentors | Diagnose paper difficulty & batch gaps minutes after marks land | Filter-ignoring Benchmarks, 7-Tier Difficulty Cutoffs, Batch vs Topper, EMD Pass %, Top/Bottom-10 & Remedial Triage | Eliminates post-test Excel collation and standardizes same-week interventions |
-| **3** | **Subject & Chapter Priority** | Subject Heads (HODs) | Decide *which chapters* to re-teach first based on impact | `(70 - Median%) × Students < 70%`, Board Weightage, Batch-Wise 4-Band Split & Rosters | Cuts chapter remediation lag from ~1 month to the same week |
-| **4** | **Student Segmentation & Cohorts** | Counselors & Academic Leads | Spot hidden talent, track shuffling & protect retention | Multi-Signal Cohort Bands (*Superstar → Below Avg*), Batch Shuffling Flow, Fair YoY Uplift | Improves retention and targets mid-tier learners before they plateau |
-| **5** | **Faculty Feedback & Workload** | Leadership & HODs | Measure teaching quality & schedule adherence objectively | 8-Question Survey Matrix (`<4.0` flags + `n` & `Response %`), `1★–5★` Ratios, Delivered vs Scheduled Hours | Replaces subjective polls with fair, multi-signal faculty coaching |
-| **6** | **Executive Catchment Overview** | Founders & Branch Heads | Macro command center across schools, attendance & geo reach | Feeder-School ROI, Grade `8→9→10` Retention, Multi-Source Attendance Pulse, Catchment Geomap & Course Mix | Aligns branch expansion, school outreach & attendance actions with data |
+| **1** | **Student & Parent PTM 360°** | Students, Parents, Mentors | Explain *why* a student scored as they did across full year & YoY for PTMs | YoY 8th→10th Trajectory, 4-Source Attendance (Test/Class/Session/On-Time), Top-25% Capable Rank, Submitted vs Pending HW, Topic SWOT & DESC PTM Meeting Log | Turns PTMs into evidence-based counseling with full meeting history |
+| **2** | **Faculty Test Performance & Question Analytics** | Faculty & Batch Mentors | Diagnose paper difficulty, batch spread & question traps for paper-solving sessions | Filter-ignoring Benchmarks, Difficulty Index (`0–2`), 7-Tier Cutoff Ruler (`Min→ZCO→WCO→Avg→CCO→ECO→Max`), Batch Box Plots, Top/Bottom-10 & Q01–Q30 EMD Map + 7 Diagnostic Tables + Reading Guides | Eliminates post-test Excel collation and equips faculty with clear chart insights for paper-solving classes |
+| **3** | **Subject & Chapter Priority** | Subject Heads (HODs) & Academics | Plan extra lectures, cross-batch faculty support & topic-shortlisted cohorts | `(70 - Median%) × Students < 70%`, Batch × Topic Heatmap, Tests Conducted, Extra-Lecture Plan, Topic Shortlists & 4-Band Student Rosters | Cuts chapter remediation lag from ~1 month to the same week |
+| **4** | **Student Segmentation, Prediction & Retention** | Marketing, Stakeholders & Counselors | Lock top performers post-Diwali, forecast Board/IIT readiness & convert external Test Series leads | 4 Cohort Bands (*Superstar → Below Avg*), Selection Prediction Model, Post-Diwali Lock-In, External TS Conversion, YoY & Batch Shuffling | Protects next-year admissions, drives banner marketing & benchmarks external TS toppers |
+| **5** | **Faculty Feedback, Batch Uplift & Appraisal** | Owners, HODs & Management | Evaluate faculty promotions, month-on-month feedback, batch score uplift & lecture discipline | 8-Dim Matrix (`<4.0` + `n` & `%`), MoM Feedback Δ & Trajectory, Start-vs-Current Batch Uplift, On-Time Starts & Extra Lectures | Replaces subjective polls with fair, multi-signal promotion & coaching decisions |
+| **6** | **Executive Growth, Catchment & Planning** | Founder, Marketing Head & Planning Head | Decide school outreach targets, channel budget, centre seat capacity & expansion CAPEX | Result-Based School Goals, Funnel & Channel ROI (`44%` vs `14%`), Admission Pacing, 3-Centre Capacity Forecast, Catchment Map & Churn/Upsell Watchlist | Aligns +320 next-year admission goals, centre overflow balancing & low-CAPEX van expansion |
 
 ---
 
 ### 1. Student & Parent PTM 360° Report Card
-> **Objective:** Give students and parents a private, mobile- and desktop-ready live report card explaining *not just what they scored*, but **why** (attendance, homework, quiz pacing, Easy/Med/Hard accuracy, peak capability, and chapter SWOT priorities) for self-study and Parent-Teacher Meetings (PTMs).
+> **Objective:** Give faculty, mentors, students, and parents a **1-page A4 printable live report card** filtered by **Roll No / Student / Year** explaining *not just what a student scored*, but **why**—combining **Year-on-Year (YoY) progression**, **4-source attendance**, **all-test results & standings**, **submitted vs. pending assignments**, **topic-level SWOT**, and a **DESC-ordered PTM meeting history** with inline **"How to Read & Counsel"** guides.
 
 ![01 Student & Parent PTM 360 Report Card](dashboard_01_student_parent_ptm.png)
 
 * **What the Team / Family Gets:**
-  * **6-Persona Behavioral Remarks + 4 Dynamic `🔑` Action Prompts:** Combines Test %, Class Attendance %, and Homework Completion % via `FULL OUTER JOIN` + SQL `CASE` into 6 personas (*High Performer* down to *Critical At-Risk*) paired with 4 tailored `🔑` study actions.
-  * **Capable Rank (Top-25% Tests) + EMD Accuracy & Quiz Pace:** Averages rank across the student's **top 25% of tests**, tracks **Easy (96%) / Medium (84%) / Hard (69%) accuracy**, and surfaces `Hare vs. Tortoise` on-time quiz pacing (`92% On-Time`) alongside Batch/School/Institute ranks, `Test 🏆 - Buddies` tie counts, and latest `LAG()` delta (`+7.4%`).
-  * **Attendance, Weightage-Sorted Pending HW & Subject SWOT:** Displays monthly attendance bars, `Correct / Incorrect / Missing` counts, color-coded Recent Tests & Test Series gauges, pending homework sorted by board-exam weightage, and collapsible **Maths / Physics / Chemistry / Biology SWOT** tables.
-* **Institute Benefit & Decision Impact:**
-  * Turns PTM reviews from subjective opinions into clear evidence across **13 parent KPIs**, flags silent disengagement weeks before finals, and protects peer privacy via role-scoped student isolation.
+  * **Roll-Number Filter & YoY Trajectory (`8th → 9th → 10th`) + Multi-Level Standings:** Tracks multi-year score & rank progression (`74% #18 → 81% #11 → 86% #8`) alongside **Capable Rank (Top-25% Tests)**, **Batch / School / Institute ranks**, **Subject Averages**, **EMD Accuracy (`Easy 96% / Med 84% / Hard 69%`)**, and **OMR vs. Online** platform comparison.
+  * **6-Persona Behavioral Remarks + PTM Counseling Prompts:** Combines Test %, Class Attendance %, and Homework Completion % into 6 personas (*High Performer 🏆* down to *Critical At-Risk*) paired with targeted `🔑` PTM guidance cards.
+  * **4-Source Attendance (`Test · Class · Session · On-Time`) & Submitted vs. Pending Assignments:** Tracks Test (`96%`), Class (`94%`), Doubt Session (`90%`), and Punctuality (`91%`) alongside `Oct–Mar` monthly bars, `Submitted (38/42 · 90%) vs. Pending (4)` homework sorted by board-exam weightage, and all conducted tests (`C/I/M` + `B/S/I` ranks).
+  * **Topic-Level SWOT Analytics + DESC PTM Meeting Discussion History:** Plots full-year performance (`Oct–Mar`), classifies all 12 conducted topics into **Threats (`≤50%`)**, **Areas to Improve (`50–70%`)**, **Opportunities (`70–90%`)**, and **Strengths (`>90%`)** by board weightage, and surfaces **previous PTM discussion points in descending order (newest first)** with follow-up status (`Active Follow-Up`, `Completed ✓`, `Verified ✓`).
+* **How This Guides PTM Decisions & Impact:**
+  * Equips faculty to walk into every PTM knowing past commitments, attendance gaps across all 4 streams, pending high-weightage homework, and high-ROI SWOT topics—counseling parents objectively while protecting peer privacy via role-scoped isolation.
 
 ---
 
-### 2. Faculty & Mentor Test Performance Tracker
-> **Objective:** Eliminate post-test Excel collation so faculty and batch mentors can diagnose exam difficulty, question-level EMD drop-offs, batch gaps, top/bottom performers, and absentees within minutes of marks landing.
+### 2. Faculty & Mentor Test Performance & Question Analytics Tracker
+> **Objective:** Eliminate post-test Excel collation so faculty and batch mentors can diagnose exam difficulty, batch score spread, top/bottom performers, absentees, and **question-by-question EMD error/skip traps** within minutes—organized cleanly into **two actionable sections** with built-in **"How to Read & Decide"** notes for **post-exam paper-solving sessions**.
 
 ![02 Faculty & Mentor Test Performance Tracker](dashboard_02_faculty_test_performance.png)
 
-* **What the Team Gets:**
-  * **Filter-Ignoring All-Batches Summary + 7-Tier Cutoffs:** Keeps institute-wide benchmarks (`Test Total Marks`, `Topic Weightage % of 80`, `Overall Test Avg % vs Prev Test`, `Subject Month Avg`) visible even when drilling into a single batch, paired with **7-tier cutoffs (`@! ECO` → `** CCO` → `! WCO` → `?? ZCO`)** that normalize for paper difficulty.
-  * **Batch Avg vs. Topper, Attendance & EMD Pass %:** Compares every batch's mean against its topper, flags absentee counts (`25` routed to mentor calls/re-tests), and splits batch pass rates across **Easy (86%) / Medium (64%) / Hard (34%)** questions.
-  * **Top-10 / Bottom-10 + 4-Way Remedial Triage:** Separates *"Good Students who tripped on 1 topic"* from *"Chronic `<50%` subject strugglers"* and *"Absent students"*, with **embedded Decision Guidelines** beside both tables.
-* **Institute Benefit & Decision Impact:**
-  * Replaces hours of manual rank/delta math with instant `Gain/Loss` tracking and standardized same-week mentor interventions.
+* **Section 1 — Post-Test Paper Health, Batch Spread & Student Triage:**
+  * **Filter-Ignoring All-Batches Summary & Redesigned 7-Tier Cutoff Scale:** Keeps institute-wide benchmarks (`Total Marks: 80`, `Topic Weight: 15%`, `Test Avg: 68.4%`, `Month Avg: 71.1%`, `EMD Difficulty Index: 0.83`, `Test Att: 90.4%`) visible even when drilling into a single batch, paired with a visual **0–80 Cutoff Ruler (`Min 19 → ZCO 32 → WCO 44 → Avg 55 → CCO 61 → ECO 71 → Max 78`)**, `@!–??` grade zone headcounts (`n=235`), and an inline *How to Read & Decide* rule (`?? + !! > 30%` triggers revision).
+  * **Batch Score Distribution Box Plot (`Min / Q1 / Median / Mean / Q3 / Max`) + Attendance & EMD Accuracy:** Replaces simple averages with full batch spread box plots across `10th B1 → 10th B3`, tracks `25` absentees for mentor calling, splits accuracy across **Easy (`76%`) / Medium (`62%`) / Difficult (`33%`)** questions, and includes plain-English insight notes on every chart.
+  * **Top Performers (`Attempt % / Accuracy %`) & 4-Way Remedial Triage:** Checks whether toppers succeeded via accuracy or guessing, while separating *"Good Students who tripped on 1 topic"* from *"Chronic `<50%` subject strugglers"* and *"Absent students"* with **embedded Decision Guidelines**.
+* **Section 2 — Question-Wise EMD Analytics & Pre-Paper-Solving Faculty Brief:**
+  * **Uncluttered Q01–Q30 Glance Matrix (`3 × 10` Grid):** Shows every question (`Q01–Q30`) by **EMD (`E/M/D`)**, `Correct %`, `Err %`, and `Skp %` with clean red/green top accents for **7 Must-Discuss Traps** and **5 Mastered Questions**, paired with **Negative-Mark Bleed (`-4.6 Marks`)**, a **45-Min Solving Sequence**, and an inline *How to Read & Decide* guide.
+  * **7 Superset-Style Question Diagnostic Tables:** Surfaces *Easy Qs but Unattempted*, *Easy Qs but Incorrect*, *Difficult Qs but Attempted* (exposing negative-mark guessing), *Difficult Qs but Correct*, *Top 5 Incorrect (Review First)*, *Top 5 Unattempted*, and *Top 5 Correct (Mastered — Skip Live Solving to save 15 min)*.
+* **How This Guides Paper-Solving Decisions & Impact:**
+  * Replaces hours of manual rank/delta and question-tally math with instant triage, giving faculty self-explanatory reading guides to skip mastered questions, fix high-ROI Easy traps first, and curb negative-mark guessing immediately after the exam.
 
 ---
 
@@ -84,59 +88,62 @@
 ![03 Subject & Academic Chapter Priority Dashboard](dashboard_03_academic_subject_chapter_bands.png)
 
 * **What the Team Gets:**
-  * **Impact-Weighted Chapter Priority Queue:** Ranks chapters using **`(70 - Median%) × Students < 70%`** alongside board-exam **Topic Weightage**—ensuring a 15%-weightage chapter affecting 118 students beats a minor topic affecting 5 students.
-  * **Batch-Wise 4-Band Split & Student Action Rosters:** Displays stacked band ratios per batch (`10th B1 → B3`) and live student × topic rosters across **4 Named Academic Action Bands**:
-    1. 🚨 **Foundation Builders (`< 50%`):** Reschedule weak-topic lectures by weightage + concept-clarity & basic revision tests.
+  * **Impact-Weighted Chapter Priority Queue:** Ranks chapters using **`(70 - Median%) × Students < 70%`** alongside board-exam **Topic Weightage**, tests conducted, weak batches, and an inline *How to Read & Plan* guide—ensuring a 15%-weightage chapter affecting 118 students beats a minor topic affecting 5 students.
+  * **Batch × Topic Weakness Heatmap & HOD Extra-Lecture Plan:** Maps every batch (`10th B1 → B3`), assigned faculty, and tests conducted across all 7 chapters so HODs immediately see *which batch × which topic* needs remedial hours (`5.5 Extra Hrs Scheduled` with cross-batch senior faculty pairing).
+  * **Topic Shortlists + Student Action Rosters (`Latest % vs. Subject Avg %`) across 4 Bands:** Displays batch-wise band splits plus **both** per-band **Topic Shortlist counts** (to group students for extra sessions) and **Shortlisted Student Rosters** across **4 Named Academic Action Bands**:
+    1. 🚨 **Foundation Builders (`< 50%`):** Reschedule weak-topic lectures by weightage + concept-clarity & 7-day revision tests.
     2. 📈 **Growth Seekers (`50–70%`):** Run targeted doubt-solving + collaborative topic re-tests.
     3. 🎯 **Skill Refiners (`70–85%`):** Target high-weightage topics, fix calculation/sign errors & drill step-writing.
     4. 🏆 **Peak Performers (`> 85%`):** Assign timed full-length test series and paper-presentation polish.
-* **Institute Benefit & Decision Impact:**
-  * Cuts chapter remediation lag from **~1 month to the same week** and aligns extra lecture hours directly with board-exam mark impact.
+* **How This Guides Extra-Lecture & Faculty Decisions:**
+  * Cuts chapter remediation lag from **~1 month to the same week**, prevents whole-class repetition when only `B2B/B3` struggled, and lets HODs assign senior cross-batch faculty and fill targeted extra-lecture rosters directly from the dashboard.
 
 ---
 
-### 4. Institute Student Segmentation & Batch Cohort Analytics
-> **Objective:** Discover high-potential "hidden talent", monitor batch shuffling and session-over-session progress, and give counselors ready-to-use student rosters for next-year retention and targeted mentoring.
+### 4. Institute Student Segmentation, Selection Prediction & Retention BI
+> **Objective:** Equip marketing teams, founders, and academic counselors after Diwali to **lock in top "Banner Students" for next year**, forecast **Board Topper (>90%) & IIT-JEE selection probability**, track **external Test-Series students** for full-batch conversion, and prioritize retention outreach across all cohorts.
 
 ![04 Institute Student Segmentation & Batch Cohort Analytics](dashboard_04_student_segmentation_cohorts.png)
 
 * **What the Team Gets:**
-  * **Multi-Signal Cohort Segmentation (`ROW_NUMBER()`):** Combines **Top-10 test appearances**, **test attendance**, and **overall avg %** into **4 Strategic Cohorts**—each rendered with a live **student roster table + playbook**:
-    * **Superstar (Top 20):** Early next-grade admission lock, 1-on-1 career guidance, stretch test series & testimonials.
-    * **Secret Superstar (Ranks 21–50):** High-attendance learners held back by 1–2 weak topics—targeted for conversion into Top-20 rankers.
-    * **Competent (`60–75%`):** Personalized improvement plans + high-weightage topic retests.
-    * **Below Average:** Regularity tracking, concept re-lectures & parent counseling.
-  * **Same-Period YoY Batch Comparison & Batch Shuffling Flow:** Tracks promoted (`B2A → B1`), retained, and support-shifted students alongside a fair first-6-months YoY benchmark (`+5.4%` median uplift) and school-wise cohort health.
-* **Institute Benefit & Decision Impact:**
-  * Protects next-year student retention, prevents high-attendance mid-tier learners from plateauing, and removes manual Excel filtering for counselors.
+  * **Multi-Signal Cohort Segmentation + Post-Diwali Lock-In (`ROW_NUMBER()`):** Combines **Top-10 test appearances**, **test attendance**, and **overall avg %** into **4 Strategic Cohorts** (*Superstar Top 20* → *Secret Superstar 21–50* → *Competent* → *Below Average*), tracking locked vs. priority-call status (`38/50` retained) so toppers do not migrate to competing institutes.
+  * **Board & IIT-JEE Selection Prediction Model:** Scores students (`0–100`) using **Maths/STEM scores (`30%`)**, **Test Series & Extra HOTS tests (`25%`)**, **All-Test & Top-10 consistency (`20%`)**, **Attendance regularity (`15%`)**, and **Hard-question accuracy (`10%`)** to flag **24 projected >90% Board banner candidates** and **16 High-Prob + 18 Borderline IIT candidates**.
+  * **External Test-Series Conversion Pipeline:** Benchmarks outside Test-Series students (`n=45`, avg `69.2%`) against internal batches (`74.8%`) and surfaces `>80%` external toppers for scholarship and next-year full-batch admission calls.
+  * **Same-Period YoY Progress, Batch Shuffling & School ROI:** Tracks promoted (`18`), retained (`228`), and support-shifted (`14`) students alongside post-Diwali YoY uplift (`+5.4%`), feeder-school Top-2 share, and inline **"How to Read & Decide"** notes.
+* **How This Guides Marketing & Retention Decisions:**
+  * Protects next-year student retention post-Diwali, identifies banner marketing stars and borderline IIT/Board rankers early, and turns external Test-Series footfall into warm full-course admissions.
 
 ---
 
-### 5. Faculty Feedback Matrix & Lecture Schedule Workload
-> **Objective:** Give institute leadership an objective, noise-free view of **teaching quality across all 8 classroom survey dimensions**—complete with sample representativeness, 1★–5★ polarity ratios, batch test outcomes, and **scheduled vs. delivered timetable workload**.
+### 5. Faculty Feedback, Batch Uplift & Schedule Appraisal BI
+> **Objective:** Give institute owners, HODs, and management an objective appraisal and promotion cockpit combining **8-dimension classroom ratings**, **month-over-month feedback improvement vs. degradation**, **Start-vs-Current batch score uplift**, **on-time lecture punctuality**, and **extra lectures conducted**.
 
 ![05 Faculty Feedback Matrix & Lecture Schedule Workload](dashboard_05_faculty_feedback_workload.png)
 
 * **What the Team Gets:**
-  * **8-Question × Faculty Matrix (`<4.0` Red Alert + `n` & `Response %`):** Evaluates every faculty member on *Q1 Pace & Coverage, Q2 Concept Clarity, Q3 Engagement, Q4 Class Environment, Q5 Teaching Techniques, Q6 Doubt Solving, Q7 Overall Performance,* and *Q8 Peer Recommendation*. Every cell displays **`Score (n · Response %)`** so low-sample noise (`n=6 · 12%`) is separated from genuine cohort alerts (`n=118 · 84%`).
-  * **All-Faculty Leaderboard, 1★–5★ Donut & Question × Rating Ratio Matrix:** Exposes rating polarity (`1★ Poor` to `5★ Excellent` counts & %) per question so management sees whether a `4.0` is uniformly good or polarized.
-  * **Outcome Validation & Schedule Workload (Faculty Schedule Mart):** Links feedback trends against 5-test subject averages (`Maths +16%` vs `Chem +4%`) and audits scheduled vs. delivered hours, on-time class starts, and chapters completed.
-* **Institute Benefit & Decision Impact:**
-  * Replaces subjective faculty reviews with fair, multi-signal coaching—catching syllabus delays and pacing/doubt issues before final exams.
+  * **8-Question × Faculty Matrix (`<4.0` Red Alert + `n` & `Response %`):** Evaluates every faculty member on *Q1–Q8* with **`Score (n · Response %)`** so low-sample noise (`n=6 · 12%`) is separated from genuine cohort alerts (`n=118 · 84%`).
+  * **Appraisal Leaderboard (`Prev Mo vs. Curr Mo` Δ) & `1★–5★` Polarity Breakdown:** Tracks month-over-month rating changes (`+0.26 ▲` vs `-0.24 ▼`), rating polarity (`5★` through `1–2★`), and promotion readiness (*Promote · Bonus* vs *Coach Q1/Q6*).
+  * **Month-Wise Feedback Comparison (`Oct → Mar`) & Faculty × Batch × Subject Uplift:** Plots multi-month improvement vs. degradation alongside each faculty's **Start Baseline Avg % vs. Current Avg %** per batch—proving who genuinely lifted weaker batches (`10th B2B +12.8%`) vs. maintaining top batches.
+  * **Schedule Adherence, Punctuality & Extra Lectures (`Timetable & Schedule Mart`):** Audits scheduled vs. delivered hours, on-time start % (`98%` vs `84%`), extra/doubt lectures conducted (`10` vs `3`), and syllabus completion, paired with inline **"How to Read & Decide"** guides.
+* **How This Guides Appraisal & Promotion Decisions:**
+  * Replaces subjective appraisals with transparent promotion evidence linking student ratings, month-wise trends, punctuality, extra-class effort, and verified Start-vs-Current batch score gains.
 
 ---
 
-### 6. Executive Institute Overview, Catchment Geomap & Operations Pulse
-> **Objective:** Provide Founders, Branch Heads, and Operations Leadership with a unified macro command center covering **feeder-school academic ROI, Grade `8→9→10` retention, multi-source attendance/punctuality, catchment geography, parent demographics, and unified OMR/Online/LMS assessment mix**.
+### 6. Executive Growth, Catchment & Admission Planning BI
+> **Objective:** Give the **Founder / Owner, Marketing Head, and Planning Head** one clear, role-structured strategy dashboard answering: *Which schools/colleges and channels drive next-year admissions? Which centre will overflow vs. has open seats? And where should we expand next?*
 
 ![06 Executive Overview, Catchment Geomap & Operations Pulse](dashboard_06_executive_catchment_overview.png)
 
-* **What the Team Gets:**
-  * **Feeder School ROI & In-House Grade Continuation (`8→9→10`):** Ranks feeder schools by enrollment share, average score %, and `>85%` top-tier share, paired with Grade `9→10` (`76.1%`) and `8→9` (`68.9%`) in-house retention bars.
-  * **Multi-Source Attendance & Pending Pulse (Attendance Reconciliation View):** Reconciles Daily Biometric/RFID (`91.4%`), Weekly Test Participation (`89.2%`), On-Time Punctuality (`85.6%`), and LMS HW On-Time (`81.0%`), flagging `>3` consecutive absences.
-  * **Catchment Geomap, Parent Demographics & Course/Platform Mix:** Plots geocoded student homes, branches, feeder schools, and competitor hubs alongside parent occupation profiles, CBSE/State board split (`62% / 38%`), Class 9/10 `M/S` vs `M/S/E/SST` course mix, and unified test volume (`214` tests across OMR 61%, Online 27%, LMS 12%).
-* **Institute Benefit & Decision Impact:**
-  * Aligns branch expansion, school outreach, full-pack course upsells, and attendance interventions directly with verified spatial and academic signals.
+* **Marketing Head View — School Targeting, Channel ROI & Pacing:**
+  * **School & College Result Targeting:** Flags high-performing, low-share targets (*North Valley 74.1% / 6% share → +55 goal*; *Silver Oak Jr. College 73.4% / 5% → +50 goal*) for principal/faculty outreach.
+  * **Admission Funnel & Channel Conversion ROI:** Tracks `485` enquiries → `310` counseled → `138` admitted (`28.4%`) and compares channel conversion (**Referrals 44%**, **School Seminars 36%**, **External Test Series 29%**, **Digital Ads 14%**) so Q1 budget shifts to high-ROI school camps.
+  * **Next-Yr Admission Pacing (Goal vs. YoY):** Plots cumulative locked admissions (`138` in Jan) against both target (`320` by May) and last year (`+20` ahead of prior-year pace).
+* **Founder & Planning Head View — Catchment Map, Seat Capacity & Strategic Watchlist:**
+  * **City Catchment Map + Centre & Batch Capacity Matrix:** Shows **Main Centre (`640/700` → `101%` overflow next yr)**, **East Wing (`390/460` → add 2 rooms)**, and **West Hub (`210/340` → `130` open seats)** alongside Grade 10 batch/faculty slots (`+2` Eng/SST slots).
+  * **Founder Strategic Watchlist:** Surfacing `34` churn-risk absentees (`>3` absences), `262` Class 9 `M/S` full-pack upsells, parent board/occupation mix (`CBSE 62% / State 38%`), and a low-CAPEX North Valley van/seminar pilot before opening a 4th branch.
+* **How This Guides Founder, Marketing & Planning Decisions:**
+  * Separates day-to-day academic noise from executive growth decisions so the **Founder**, **Marketing Head**, and **Planning Head** align school outreach, channel spend, seat overflow routing, and low-CAPEX van pilots on one screen.
 
 ---
 
@@ -153,13 +160,14 @@
 
 ## Achievements & Business Impact
 
-| Stakeholder / Area | Key Achievement & Institute Benefit |
+| Stakeholder / Area | Key Achievement & Decision Impact |
 |---|---|
-| **Students & Parents** | Private 360° report cards with 6-persona diagnosis, Top-25% Capable Rank, EMD accuracy, SWOT weightages & 13 PTM metrics. |
-| **Faculty & Mentors** | Instant post-test `Gain/Loss`, 7-tier difficulty cutoffs, EMD pass %, Bottom-10 remedial lists & embedded action playbooks. |
-| **Subject Heads (HODs)** | `(70 - Median%) × Students` priority queue + 4-band rosters cut curriculum response time from **1 month → same week**. |
-| **Counselors & Retention** | Live 4-band cohort rosters (*Superstar* → *Below Average*), shuffling flow & Grade `8→9→10` retention tracking. |
-| **Executive Leadership** | Noise-free 8-dim faculty matrix (with `n`, `%` & `1★–5★` ratios), timetable compliance, absentee pulse & catchment Geomap. |
+| **Students, Parents & PTM Mentors** | 1-page A4 360° report cards combining **YoY 8th→10th growth**, **4-source attendance**, **Top-25% Capable Rank**, **Submitted vs. Pending HW**, **Topic SWOT**, and **DESC PTM meeting history** for continuous counseling. |
+| **Faculty & Paper-Solving Mentors** | 2-section triage combining **7-Tier Cutoff Ruler (`Min→Max`)**, **Batch Box Plots**, **Q01–Q30 EMD map**, **7 question diagnostic tables**, and a **45-min solving plan**. |
+| **Subject Heads (HODs) & Academics** | `(70 - Median%) × Students` priority queue + **Batch × Topic heatmap** + **5.5-hr extra-lecture plan** + **per-band Topic Shortlists** cut curriculum lag from **1 month → same week**. |
+| **Marketing & Retention Counselors** | Tracks **Post-Diwali Top-2 Band lock-in (`38/50`)**, **Board >90% & IIT-JEE prediction scores**, **batch shuffling**, and **`>80%` external Test-Series leads** for full-batch conversion. |
+| **Owners, Founders & HR** | Objective promotion scorecard pairing **8-dim feedback (`n`, `%`, `1★–5★`)**, **MoM feedback Δ (`Oct→Mar`)**, **Start-vs-Current batch uplift**, **on-time starts**, and **extra lectures held**. |
+| **Marketing Head & Planning Head** | Result-backed **school/college outreach targets**, **channel ROI (`44%` vs `14%`)**, **YoY admission pacing (`320` goal)**, **3-centre capacity forecast (`Main 101%` → `West 130 open`)**, and low-CAPEX van pilots. |
 
 ---
 *Confidential multi-client analytics suite unified and anonymized with synthetic institute, school, faculty, and student names for portfolio & GitHub showcase.*

@@ -72,7 +72,7 @@ Both institutions were well-established, popular private coaching centers respec
 | **Operations** | **03** | [3-Source Attendance Reconciliation](./03_iot_rfid_attendance_reconciliation/README.md) | Gate/class mismatches & proxy blind spots | 15-min sync; 1-hr safety alerts; verified absentee call lists |
 | **Quality Gate** | **04** | [Pre-Report DQ Checkpoints & Gate](./04_automated_dq_checkpoints_and_alerts/README.md) | Silent schema/data drift before reports | 15-min PostgreSQL checks; Slack QA; Green Signal gate |
 | **Print Output** | **05** | [Automated PDF Scoresheet Suite](./05_automated_pdf_scoresheet_reporting/README.md) | 2–3 days manual hardcopy report formatting | ~30-min Sheet-driven TPR/TBR/MSR PDFs to Drive for DTP |
-| **Role BI** | **06** | [Unified EdTech Decision BI](./06_unified_edtech_bi_dashboards/README.md) | ~1-month lag on chapter & faculty insights | 6 role-aware Grafana suites; 95+ KPIs; same-week action |
+| **Role BI** | **06** | [Unified EdTech Decision BI](./06_unified_edtech_bi_dashboards/README.md) | ~1-month lag on chapter, PTM, faculty & expansion insights | 6 role-aware Grafana suites + reading guides; same-week action & objective planning |
 | **Families** | **07** | [Student & Parent Analytics Portal](./07_student_parent_analytics_portal/README.md) | BI login friction for parents & students | Mobile/web portal, 500-pt habit meter & 1-click PDFs |
 | **Practice** | **08** | [Centralized Q-Bank & SWOT Paper Generator](./08_centralized_question_bank_and_swot_papers/README.md) | Generic worksheets & manual book hunting | 3,000+ DTP seed + ~50 Qs/subj/wk mid-week PK sync for exams, HW & SWOT PDFs |
 | **Growth** | **09** | [Marketing & Admissions Funnel BI](./09_marketing_admissions_funnel_analytics/README.md) | Untracked walk-ins, calling & catchment ROI | Dual-approval CRM; 15-school geomap; 9 AM / 2 PM MIS |
@@ -136,14 +136,18 @@ Both institutions were well-established, popular private coaching centers respec
 </details>
 
 ### 6. [Unified EdTech Analytics & Decision Dashboards (Grafana)](./06_unified_edtech_bi_dashboards/README.md)
-* **Problem:** Stakeholders lacked role-specific insights—causing ~1-month lag to spot weak chapters, unstructured PTM meetings, and subjective faculty evaluations.
-* **What I Built:** **6 role-aware Grafana dashboards** on PostgreSQL (**95+ KPIs**): Student/PTM 360°, Faculty Test Tracker, Subject/Chapter Priority, Student Segmentation & Cohorts, 8-Dim Faculty Feedback & Workload, and Executive Catchment Geo-BI.
-* **Outcome:** Cut chapter remediation lag from **~1 month to the same week** with embedded action playbooks and role-scoped privacy.
-<details><summary>Preview Animated Flow & Anonymized BI Dashboards (06)</summary>
+* **Problem:** Stakeholders lacked role-specific insights—causing ~1-month lag to spot weak chapters, unstructured PTM meetings, manual post-exam question tallying, subjective faculty appraisals, and guesswork in school/centre expansion.
+* **What I Built:** **6 role-aware Grafana decision dashboards** on PostgreSQL (**95+ KPIs** + embedded *"How to Read & Decide"* guides): (1) **Student & Parent PTM 360°** (YoY `8th→10th`, 4-source attendance, HW, SWOT & DESC PTM meeting history), (2) **Faculty Test & Question Analytics** (7-Tier Cutoff Ruler, Batch Box Plots, Q01–Q30 EMD map & 7 diagnostic tables), (3) **Subject & Chapter Priority** (Batch × Topic heatmap, extra-lecture plan & topic-shortlisted cohorts), (4) **Segmentation, Prediction & Retention** (post-Diwali lock-in, Board/IIT prediction & external Test-Series conversion), (5) **Faculty Appraisal & Schedule** (`MoM Δ`, Start-vs-Current batch uplift, punctuality & extra lectures), and (6) **Executive Growth & Planning** (school outreach goals, channel ROI, admission pacing & 3-centre capacity).
+* **Outcome:** Cut chapter remediation lag from **~1 month to the same week**, standardized PTM & paper-solving reviews, and aligned appraisals, retention, and next-year seat planning with data.
+<details><summary>Preview Animated Flow & All 6 Anonymized BI Dashboards (06)</summary>
 
 ![Unified BI Architecture](./06_unified_edtech_bi_dashboards/architecture.gif)
-![Faculty Test Performance Dashboard](./06_unified_edtech_bi_dashboards/dashboard_02_faculty_test_performance.png)
-![Subject & Chapter Priority Dashboard](./06_unified_edtech_bi_dashboards/dashboard_03_academic_subject_chapter_bands.png)
+![01 Student & Parent PTM 360 Report Card](./06_unified_edtech_bi_dashboards/dashboard_01_student_parent_ptm.png)
+![02 Faculty Test Performance & Question Analytics](./06_unified_edtech_bi_dashboards/dashboard_02_faculty_test_performance.png)
+![03 Subject & Chapter Priority Dashboard](./06_unified_edtech_bi_dashboards/dashboard_03_academic_subject_chapter_bands.png)
+![04 Student Segmentation, Prediction & Retention](./06_unified_edtech_bi_dashboards/dashboard_04_student_segmentation_cohorts.png)
+![05 Faculty Feedback, Batch Uplift & Appraisal](./06_unified_edtech_bi_dashboards/dashboard_05_faculty_feedback_workload.png)
+![06 Executive Growth, Catchment & Planning](./06_unified_edtech_bi_dashboards/dashboard_06_executive_catchment_overview.png)
 </details>
 
 ### 7. [Student & Parent Analytics Portal + Diagnostic PDFs](./07_student_parent_analytics_portal/README.md)
