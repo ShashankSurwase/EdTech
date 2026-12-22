@@ -35,6 +35,30 @@
 
 ---
 
+## Visual Showcase (Anonymized Printable Report Previews)
+
+### 1. Test Performance Report — TPR (Up to 8 Tests · Student Progress Card)
+> **What Teams & Families See:** Fixed-format printable student progress card tracking up to **8 consecutive tests** (`CPT`, `WPT`, `Main`, `MFT`) with marks vs. highest, percentage vs. expected %, 7-tier grade bands (`@!`, `**`, `*`, `!!`, `??`), percentile, `IHR - At par` tie rank, attendance %, and chapter legend for weekly/15-day parent reviews.
+
+![Sample Anonymized TPR Report](sample_tpr.png)
+
+### 2. Test To-Be-Reviewed — TBR (Batch-Level Diagnostic for Paper-Solving)
+> **What Faculty See:** Automated batch-level diagnostic card pairing test metadata (`Present / Absent`, `Batch Avg %`) with **Student Grade Distribution (`@! → ??`)**, **Difficulty-Wise Accuracy (`Easy / Medium / Hard`)**, **Question-Level EMD Analysis**, and **Top 5 Incorrect / Unattempted / Correct** tables for post-exam paper-solving sessions.
+
+![Sample Anonymized TBR Report](sample_tbr.png)
+
+### 3. Batch Exam Scoresheet (With Top-5 & Bottom-5 Summary)
+> **What Faculty & DTP See:** Clean, print-ready batch roster listing every student's `RNO`, `Name`, `Marks`, `%`, and `Exp %` alongside dedicated **Top Five** and **Bottom Five** highlight tables for quick batch-level triage and noticeboard/counseling review.
+
+![Sample Anonymized Exam Scoresheet](sample_scoresheet.png)
+
+### 4. Mission Series Performance Report — MSR (LMS Quiz Pacing & Accuracy)
+> **What Mentors & Families See:** Multi-module quiz summary (`MSR-01`, `MSR-02`) tracking LMS submission timestamps, test duration vs. student solving time, unattempted/incorrect counts, score %, cutoffs, speed grade (`On-Time All Tests`), and student/parent honesty sign-off.
+
+![Sample Anonymized MSR Report](sample_msr.png)
+
+---
+
 ## Tech Stack
 
 | Layer | Technologies |
