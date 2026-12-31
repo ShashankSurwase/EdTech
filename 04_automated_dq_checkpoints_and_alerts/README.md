@@ -32,7 +32,14 @@ All ingested academic and operational data across the institute—attendance, te
 
 ## System Architecture
 
-![PostgreSQL Schema & Data Checkpoints, Slack Alerts & Green Signal](architecture.gif)
+![Executive Business Overview](portfolio_overview.gif)
+
+<details>
+<summary><b>Technical Architecture Flow (Engineering Deep-Dive)</b></summary>
+
+![Technical Architecture Flow](architecture.gif)
+
+</details>
 
 ### 4-Stage Architecture Flow
 1. **Single Source — PostgreSQL Database:** Unified warehouse storing all ingested source data across four object layers:

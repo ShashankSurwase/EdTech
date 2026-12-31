@@ -22,7 +22,14 @@
 
 ## 4-Phase R&D Architecture Flow
 
-![R&D: AI-OCR Subjective Paper Checking & Grading Flow](architecture.gif)
+![Executive Business Overview](portfolio_overview.gif)
+
+<details>
+<summary><b>Technical Architecture Flow (Engineering Deep-Dive)</b></summary>
+
+![Technical Architecture Flow](architecture.gif)
+
+</details>
 
 ### The 4 Research Phases
 

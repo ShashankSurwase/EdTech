@@ -22,7 +22,14 @@
 
 ## System Architecture Flow
 
-![R&D: Classroom AI Camera Behavior & Engagement Flow](architecture.gif)
+![Executive Business Overview](portfolio_overview.gif)
+
+<details>
+<summary><b>Technical Architecture Flow (Engineering Deep-Dive)</b></summary>
+
+![Technical Architecture Flow](architecture.gif)
+
+</details>
 
 ### 4-Stage End-to-End R&D Flow
 

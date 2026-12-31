@@ -22,7 +22,14 @@
 
 ## System Architecture Flow
 
-![Automated TPR, TBR & MSR PDF Suite Flow](architecture.gif)
+![Executive Business Overview](portfolio_overview.gif)
+
+<details>
+<summary><b>Technical Architecture Flow (Engineering Deep-Dive)</b></summary>
+
+![Technical Architecture Flow](architecture.gif)
+
+</details>
 
 1. **Final Performance Dataset & DTP Google Sheet Config:**
    * **PostgreSQL Final Dataset:** SQL ETL aggregates raw exam/metadata tables into a unified **Student ID × Test ID × Date** performance dataset (correct/incorrect/missing counts, marks, percentage bands, ranks, percentiles, 7-tier cutoffs & performance buckets) used for both **BI Dashboards and PDF Reporting**.

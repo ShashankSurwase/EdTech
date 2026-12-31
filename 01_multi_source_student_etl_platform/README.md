@@ -22,7 +22,14 @@
 
 ## System Architecture Flow
 
-![Multi-Source Student Data ETL & Monitoring Architecture](architecture.gif)
+![Executive Business Overview](portfolio_overview.gif)
+
+<details>
+<summary><b>Technical Architecture Flow (Engineering Deep-Dive)</b></summary>
+
+![Technical Architecture Flow](architecture.gif)
+
+</details>
 
 1. **Manual & System Sources:**
    * *Grades 8–10 (Institute Portal):* Faculty evaluate handwritten papers and update marks in the institute portal; automated connectors extract **test results, test metadata, attendance, assignments, admissions, enquiries, batches, and student details**.

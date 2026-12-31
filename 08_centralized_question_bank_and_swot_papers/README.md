@@ -22,7 +22,14 @@
 
 ## System Architecture Flow
 
-![Centralized Question Bank & SWOT-Based Question Paper Generator Flow](architecture.gif)
+![Executive Business Overview](portfolio_overview.gif)
+
+<details>
+<summary><b>Technical Architecture Flow (Engineering Deep-Dive)</b></summary>
+
+![Technical Architecture Flow](architecture.gif)
+
+</details>
 
 ### 5-Stage End-to-End Flow
 

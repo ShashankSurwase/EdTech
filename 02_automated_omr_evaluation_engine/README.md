@@ -22,7 +22,14 @@
 
 ## System Architecture Flow
 
-![Automated OMR Evaluation Flow](architecture.gif)
+![Executive Business Overview](portfolio_overview.gif)
+
+<details>
+<summary><b>Technical Architecture Flow (Engineering Deep-Dive)</b></summary>
+
+![Technical Architecture Flow](architecture.gif)
+
+</details>
 
 1. **Exam Scan & Test Metadata Inputs:**
    * **Scanning Team → Google Drive:** Scans batch OMR sheets (~2 hrs) and uploads the Excel into structured batch-year Drive folders.

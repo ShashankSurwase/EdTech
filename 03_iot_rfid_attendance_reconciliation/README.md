@@ -22,7 +22,14 @@
 
 ## System Architecture Flow
 
-![3-Source Attendance Reconciliation Flow](architecture.gif)
+![Executive Business Overview](portfolio_overview.gif)
+
+<details>
+<summary><b>Technical Architecture Flow (Engineering Deep-Dive)</b></summary>
+
+![Technical Architecture Flow](architecture.gif)
+
+</details>
 
 1. **Three Attendance Sources:**
    * **Biometric / RFID Dataloggers:** Records campus In/Out punches, late arrivals, and attendance for **tests, sessions, and events**.

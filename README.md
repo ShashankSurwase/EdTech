@@ -95,6 +95,7 @@ Both institutions were well-established, popular private coaching centers respec
 * **Outcome:** Reduced manual source dependency, raised data consistency to **99%+**, and unified 15-year historical + live records in PostgreSQL.
 <details><summary>Preview Animated Flow (01)</summary>
 
+![Executive Overview](./01_multi_source_student_etl_platform/portfolio_overview.gif)
 ![Multi-Source ETL Architecture](./01_multi_source_student_etl_platform/architecture.gif)
 </details>
 
@@ -104,6 +105,7 @@ Both institutions were well-established, popular private coaching centers respec
 * **Outcome:** Cut post-scan result delivery to **~30 minutes** so faculty walk into paper-solving classes with immediate weak-question metrics.
 <details><summary>Preview Animated Flow (02)</summary>
 
+![Executive Overview](./02_automated_omr_evaluation_engine/portfolio_overview.gif)
 ![Automated OMR Evaluation Architecture](./02_automated_omr_evaluation_engine/architecture.gif)
 </details>
 
@@ -113,6 +115,7 @@ Both institutions were well-established, popular private coaching centers respec
 * **Outcome:** Automated parent safety notifications and gave the calling team a clean, verified absentee-only list.
 <details><summary>Preview Animated Flow (03)</summary>
 
+![Executive Overview](./03_iot_rfid_attendance_reconciliation/portfolio_overview.gif)
 ![Attendance Reconciliation Architecture](./03_iot_rfid_attendance_reconciliation/architecture.gif)
 </details>
 
@@ -122,6 +125,7 @@ Both institutions were well-established, popular private coaching centers respec
 * **Outcome:** Prevented unvalidated numbers from reaching downstream reports and accelerated Data Team RCA.
 <details><summary>Preview Animated Flow (04)</summary>
 
+![Executive Overview](./04_automated_dq_checkpoints_and_alerts/portfolio_overview.gif)
 ![Data Quality Gate Architecture](./04_automated_dq_checkpoints_and_alerts/architecture.gif)
 </details>
 
@@ -131,6 +135,7 @@ Both institutions were well-established, popular private coaching centers respec
 * **Outcome:** Cut turnaround from **2–3 days to ~30 minutes** while keeping printed handouts consistent with live BI dashboards.
 <details><summary>Preview Animated Flow & Sample TBR Report (05)</summary>
 
+![Executive Overview](./05_automated_pdf_scoresheet_reporting/portfolio_overview.gif)
 ![Automated PDF Suite Architecture](./05_automated_pdf_scoresheet_reporting/architecture.gif)
 ![Sample TBR Report](./05_automated_pdf_scoresheet_reporting/sample_tbr.png)
 </details>
@@ -141,6 +146,7 @@ Both institutions were well-established, popular private coaching centers respec
 * **Outcome:** Cut chapter remediation lag from **~1 month to the same week**, standardized PTM & paper-solving reviews, and aligned appraisals, retention, and next-year seat planning with data.
 <details><summary>Preview Animated Flow & All 6 Anonymized BI Dashboards (06)</summary>
 
+![Executive Overview](./06_unified_edtech_bi_dashboards/portfolio_overview.gif)
 ![Unified BI Architecture](./06_unified_edtech_bi_dashboards/architecture.gif)
 ![01 Student & Parent PTM 360 Report Card](./06_unified_edtech_bi_dashboards/assets/dashboard_01_student_parent_ptm.png)
 ![02 Faculty Test Performance & Question Analytics](./06_unified_edtech_bi_dashboards/assets/dashboard_02_faculty_test_performance.png)
@@ -156,6 +162,7 @@ Both institutions were well-established, popular private coaching centers respec
 * **Outcome:** Enabled **5-minute weekly parent check-ins** and clear subtopic study roadmaps.
 <details><summary>Preview Animated Flow, Portal UI & Diagnostic PDF (07)</summary>
 
+![Executive Overview](./07_student_parent_analytics_portal/portfolio_overview.gif)
 ![Student Portal Architecture](./07_student_parent_analytics_portal/architecture.gif)
 ![Student Portal Login and Dashboard](./07_student_parent_analytics_portal/portal_login_and_dashboard.png)
 ![7-KPI Diagnostic Assessment Report](./07_student_parent_analytics_portal/sample_assessment_report.png)
@@ -167,6 +174,7 @@ Both institutions were well-established, popular private coaching centers respec
 * **Outcome:** Streamlined exam, test-series, and homework creation while automating personalized, difficulty-calibrated practice papers across every exam cycle.
 <details><summary>Preview Animated Flow (08)</summary>
 
+![Executive Overview](./08_centralized_question_bank_and_swot_papers/portfolio_overview.gif)
 ![Centralized Question Bank and SWOT Paper Generator Architecture](./08_centralized_question_bank_and_swot_papers/architecture.gif)
 </details>
 
@@ -176,6 +184,7 @@ Both institutions were well-established, popular private coaching centers respec
 * **Outcome:** Honest 1-count admission tracking, proactive seat/fee visibility, and geo-targeted outreach.
 <details><summary>Preview Animated Flow, Funnel Dashboard & Daily MIS (09)</summary>
 
+![Executive Overview](./09_marketing_admissions_funnel_analytics/portfolio_overview.gif)
 ![Admissions Funnel Architecture](./09_marketing_admissions_funnel_analytics/architecture.gif)
 ![Admissions Overview Dashboard](./09_marketing_admissions_funnel_analytics/dashboard_overview.png)
 ![Daily 1-Page Executive MIS](./09_marketing_admissions_funnel_analytics/mis_report_sample.png)
@@ -186,6 +195,7 @@ Both institutions were well-established, popular private coaching centers respec
 * **R&D Scope:** Privacy-first Edge Vision-AI architecture computing 15-minute batch comprehension cues and wearable faculty haptic prompts with no raw video saved.
 <details><summary>Preview R&D Animated Flow (10)</summary>
 
+![Executive Overview](./10_rd_classroom_ai_behavior_monitoring/portfolio_overview.gif)
 ![Classroom AI R&D Architecture](./10_rd_classroom_ai_behavior_monitoring/architecture.gif)
 </details>
 
@@ -194,6 +204,7 @@ Both institutions were well-established, popular private coaching centers respec
 * **R&D Scope:** Working Mistral OCR + Pixtral POC, diagram extraction, point-wise rubric JSON schemas, 6 documented production blockers, and a `<0.85` confidence teacher review gate targeting `<12 hrs`.
 <details><summary>Preview R&D Animated Flow (11)</summary>
 
+![Executive Overview](./11_rd_ai_ocr_subjective_paper_grading/portfolio_overview.gif)
 ![AI-OCR Grading R&D Architecture](./11_rd_ai_ocr_subjective_paper_grading/architecture.gif)
 </details>
 
@@ -206,17 +217,17 @@ EdTech/
 ├── README.md                          # Unified EdTech Ecosystem Home Page
 ├── assets/architecture.gif            # End-to-End Platform Architecture GIF
 ├── EDTECH_PROBLEM_STATEMENTS_AND_RD.md
-├── 01_multi_source_student_etl_platform/       # README.md + architecture.gif
-├── 02_automated_omr_evaluation_engine/         # README.md + architecture.gif
-├── 03_iot_rfid_attendance_reconciliation/      # README.md + architecture.gif
-├── 04_automated_dq_checkpoints_and_alerts/     # README.md + architecture.gif
-├── 05_automated_pdf_scoresheet_reporting/      # README.md + architecture.gif + sample_*.png
-├── 06_unified_edtech_bi_dashboards/            # README.md + architecture.gif + assets/dashboard_01..06.png
-├── 07_student_parent_analytics_portal/         # README.md + architecture.gif + portal/report PNGs
-├── 08_centralized_question_bank_and_swot_papers/   # README.md + architecture.gif
-├── 09_marketing_admissions_funnel_analytics/   # README.md + architecture.gif + dashboard/MIS PNGs
-├── 10_rd_classroom_ai_behavior_monitoring/     # README.md + architecture.gif  [R&D]
-└── 11_rd_ai_ocr_subjective_paper_grading/      # README.md + architecture.gif  [R&D]
+├── 01_multi_source_student_etl_platform/       # README.md + portfolio_overview.gif + architecture.gif
+├── 02_automated_omr_evaluation_engine/         # README.md + portfolio_overview.gif + architecture.gif
+├── 03_iot_rfid_attendance_reconciliation/      # README.md + portfolio_overview.gif + architecture.gif
+├── 04_automated_dq_checkpoints_and_alerts/     # README.md + portfolio_overview.gif + architecture.gif
+├── 05_automated_pdf_scoresheet_reporting/      # README.md + portfolio_overview.gif + architecture.gif + sample_*.png
+├── 06_unified_edtech_bi_dashboards/            # README.md + portfolio_overview.gif + architecture.gif + assets/dashboard_01..06.png
+├── 07_student_parent_analytics_portal/         # README.md + portfolio_overview.gif + architecture.gif + portal/report PNGs
+├── 08_centralized_question_bank_and_swot_papers/   # README.md + portfolio_overview.gif + architecture.gif
+├── 09_marketing_admissions_funnel_analytics/   # README.md + portfolio_overview.gif + architecture.gif + dashboard/MIS PNGs
+├── 10_rd_classroom_ai_behavior_monitoring/     # README.md + portfolio_overview.gif + architecture.gif  [R&D]
+└── 11_rd_ai_ocr_subjective_paper_grading/      # README.md + portfolio_overview.gif + architecture.gif  [R&D]
 ```
 
 ---
