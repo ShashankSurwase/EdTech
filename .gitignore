@@ -10,9 +10,27 @@ EDTECH_MISSING_GAPS_AND_INDUSTRY_ROADMAP.md
 **/*.pdf
 **/*.csv
 **/*.xlsx
+**/*.xlsb
+**/*.docx
 **/*.py
 **/*.sql
 **/*.json
+**/*.pkl
+**/*.yml
+**/*.yaml
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+*secret*
+*token*
+
+# OS / editor / cache
 .DS_Store
+Thumbs.db
 __pycache__/
+*.py[cod]
+.vscode/
+.idea/
